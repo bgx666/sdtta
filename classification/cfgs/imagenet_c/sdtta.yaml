@@ -1,0 +1,41 @@
+CORRUPTION:
+  DATASET: imagenet_c
+  SEVERITY:
+    - 5
+  TYPE:
+    - gaussian_noise
+    - shot_noise
+    - impulse_noise
+    - defocus_blur
+    - glass_blur
+    - motion_blur
+    - zoom_blur
+    - snow
+    - frost
+    - fog
+    - brightness
+    - contrast
+    - elastic_transform
+    - pixelate
+    - jpeg_compression
+MODEL:
+  ADAPTATION: sdtta
+  ARCH:  Hendrycks2020AugMix   #  resnet50 #vit_b_16  Hendrycks2020AugMix
+OPTIM:
+  BETA: 0.9
+  LR: 0.00025
+  METHOD: SGD 
+  STEPS: 1
+  WD: 0.
+TEST:
+  BATCH_SIZE: 64
+
+SDTTA:
+  DEFAULT_NUM_BLOCKS: [1,1,1,1,1,1,1,2,2,2]
+  WARMUP_BATCHES: 0
+  KL_EMA_ALPHA: 0.9
+  UPDATE_THRESHOLD_INTERVAL: 10 
+  AUX_LR: 1e-3
+  LAMBDA_REG:  0.4
+  ENTROPY_MARGIN: 0.4
+  WEIGHT_DECAY: 5e-3
